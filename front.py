@@ -49,11 +49,11 @@ teleco_data = {
 
 if st.button('Result'):
     try:
-        churn_proba = requests.post(api_url, json=teleco_data, timeout=10)
-        if churn_proba.status_code == 200:
-            result = churn_proba.json()
-            st.json(result)
+        r = requests.post(api_url, json=teleco_data, timeout=10)
+        if r.status_code == 200:
+            st.json(r.json())
         else:
-            st.error(f'Error: {churn_proba.status_code}')
-    except requests.exceptions.RequestException:
-        st.error('Не удалось подключиться к Api')
+            st.error(f'Error: {r.status_code}')
+            st.text(r.text)
+    except requests.exceptions.RequestException as e:
+        st.error(f'Не удалось подключиться к API: {e}')
